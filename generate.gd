@@ -65,8 +65,8 @@ func _on_save_dialog_dir_selected(dir: String) -> void:
 	# Save every 16/16 area as a seperate image
 	
 	var image_index = 0
-	for x_frame in 12:
-		for y_frame in 4:
+	for y_frame in 4:
+		for x_frame in 12:
 			if x_frame == 11 and y_frame == 3:
 				break # Do not generate the last frame
 			
