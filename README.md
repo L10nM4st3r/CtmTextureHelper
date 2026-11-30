@@ -36,3 +36,5 @@ Every time you change these settings, remember to click "Regenerate".
 
 ## Saving
 To save the output, simply click "Save", and choose a folder you want to save the images to. I highly recommend picking an empty folder for this.
+
+<img width="1185" height="830" alt="Image showcasing what the textures look like inside of the weft engine." src="https://github.com/user-attachments/assets/e5446696-bc2c-4055-b24a-b56bf1f7871e" />
