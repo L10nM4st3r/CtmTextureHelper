@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b4skfsn4wqgg8"]
+
+[ext_resource type="Script" uid="uid://xpirma2yte6p" path="res://generate.gd" id="1_jxadl"]
+[ext_resource type="Texture2D" uid="uid://dd36ssjye6twa" path="res://base_1_pixel.png" id="2_73d3e"]
+
+[node name="Generate" type="Control" unique_id=999664765]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jxadl")
+
+[node name="v" type="VBoxContainer" parent="." unique_id=1933860609]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="v" unique_id=1762634926]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="v/HBoxContainer2" unique_id=1295905898]
+layout_mode = 2
+text = "Image Size:"
+
+[node name="size_x" type="SpinBox" parent="v/HBoxContainer2" unique_id=279546546]
+layout_mode = 2
+min_value = 1.0
+max_value = 512.0
+value = 16.0
+rounded = true
+suffix = "px"
+
+[node name="size_y" type="SpinBox" parent="v/HBoxContainer2" unique_id=1211002207]
+layout_mode = 2
+min_value = 1.0
+max_value = 512.0
+value = 16.0
+rounded = true
+suffix = "px"
+
+[node name="Label2" type="Label" parent="v/HBoxContainer2" unique_id=1725692996]
+layout_mode = 2
+text = "Outline Width:"
+
+[node name="outline_width" type="SpinBox" parent="v/HBoxContainer2" unique_id=731957902]
+layout_mode = 2
+min_value = 1.0
+max_value = 14.0
+value = 1.0
+rounded = true
+suffix = "px"
+
+[node name="regenerate" type="Button" parent="v/HBoxContainer2" unique_id=1531876830]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Regenerate"
+
+[node name="preview" type="TextureRect" parent="v" unique_id=1356219868]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_73d3e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="v" unique_id=320077185]
+layout_mode = 2
+
+[node name="PickFile" type="Button" parent="v/HBoxContainer" unique_id=1387281220]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pick File"
+
+[node name="save" type="Button" parent="v/HBoxContainer" unique_id=1614227015]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="loadDialog" type="FileDialog" parent="." unique_id=689468247]
+oversampling_override = 1.0
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png;PNG Images")
+use_native_dialog = true
+
+[node name="saveDialog" type="FileDialog" parent="." unique_id=2061796889]
+title = "Open a Directory"
+ok_button_text = "Save Output Here"
+file_mode = 2
+access = 2
+use_native_dialog = true
+
+[connection signal="pressed" from="v/HBoxContainer2/regenerate" to="." method="_on_regenerate_pressed"]
+[connection signal="pressed" from="v/HBoxContainer/PickFile" to="." method="_on_pick_file_pressed"]
+[connection signal="pressed" from="v/HBoxContainer/save" to="." method="_on_save_pressed"]
+[connection signal="file_selected" from="loadDialog" to="." method="_on_load_dialog_file_selected"]
+[connection signal="dir_selected" from="saveDialog" to="." method="_on_save_dialog_dir_selected"]
